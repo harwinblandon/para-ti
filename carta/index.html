@@ -299,7 +299,7 @@ $("sendBtn").onclick = async () => {
     fd.append("access_key", WEB3FORMS_KEY);
     fd.append("subject", "🍽️ Su pedido para la cena");
     fd.append("from_name", "Carta cita.redhb.com");
-    Object.entries(pedido).forEach(([k, v]) => fd.append(k.normalize("NFD").replace(/[0300-036f]/g, ""), v));
+    Object.entries(pedido).forEach(([k, v]) => fd.append(k.normalize("NFD").replace(/[̀-ͯ]/g, ""), v));
     fd.append("Nota", note || "(sin nota)");
     fd.append("Fecha", new Date().toLocaleString("es"));
     let req;
