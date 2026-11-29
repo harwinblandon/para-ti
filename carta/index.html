@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para mi amor · Elige tu cena</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cita.redhb.com/carta/">
+<meta property="og:title" content="Para mi amor">
+<meta property="og:description" content="Elige lo que se te antoje para nuestra cena.">
+<meta property="og:image" content="https://cita.redhb.com/og-carta.jpg">
+<meta property="og:image:secure_url" content="https://cita.redhb.com/og-carta.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cita.redhb.com/og-carta.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23f6f2eb'/><text x='50' y='68' text-anchor='middle' font-family='Georgia,serif' font-size='54' fill='%232a2521'>H<tspan dx='-14' fill='%233d4f6b'>E</tspan></text></svg>">
+
+<script>
+/* ============================================================
+   CARTA — sin precios ni nombre del lugar
+   ============================================================ */
+const WEB3FORMS_KEY = "df182ac7-4ce0-4682-93ce-2ff237538bc6";
+const FIRMA = "Harwin";
+
+const CARTA = [
+  { id:"entrada", titulo:"Entrada", nota:"Para compartir", items:[
+    { n:"Papas a la francesa" },
+    { n:"Porción de patacones" },
+    { n:"Ensalada del huerto" },
+    { n:"Canasta de pan" }
+  ]},
+  { id:"plato", titulo:"Tu plato fuerte", nota:"Solo para ti", items:[
+    { n:"Cazuela de mariscos", chef:1, d:"Mariscos frescos en una cremosa y aromática salsa de la casa. Con arroz con coco y patacones crocantes." },
+    { n:"Lomo salteado", chef:1, d:"Jugoso lomo de res con verduras, aguacate y arroz." },
+    { n:"Salmón a la meunière", d:"Bañado en la salsa de la casa, con papas chorreadas." },
+    { n:"Bife chorizo", d:"Corte de churrasco con ensalada y papas a la francesa.", o:[["Término medio","Tres cuartos","Bien asado"]] },
+    { n:"Ternera strogonoff", d:"Estofado de res con champiñones, acompañado de pan." },
+    { n:"Hamburguesa smash de la casa", d:"Doble carne smash, cheddar fundido, mermelada de tocineta al whisky, salsa cremosa de champiñones, chipotle, cebolla encurtida y vegetales frescos." },
+    { n:"Pechuga a la plancha", d:"Con papas a la francesa, ensalada del huerto y chimichurri." },
+    { n:"Pasta carbonara", d:"Tocineta, parmesano y cilantro, acompañada de pan.", o:[["Spaghetti","Fetuccini"]] },
+    { n:"Lasaña napolitana", d:"Acompañada de pan.", o:[["De res","De pollo"]] },
+    { n:"Lasaña vegetariana", d:"Espinaca y ricotta, acompañada de pan." },
+    { n:"Sándwich club", d:"Pan ciabatta con pollo a la plancha, huevo, lechuga, tomate, queso mozzarella, jamón de cerdo y mayonesa de cilantro. Con papas." },
+    { g:"Pizzas artesanales · personales", n:"Pizza hawaiana", d:"Piña calada, jamón de cerdo y queso mozzarella." },
+    { n:"Pizza pollo y champiñones", d:"Pollo desmechado, champiñones y queso mozzarella." },
+    { n:"Pizza prosciutto", d:"Jamón serrano, queso mozzarella y aceitunas verdes." },
+    { n:"Pizza española", d:"Peperoni, chorizo español y queso mozzarella." },
+    { n:"Pizza vegetariana", d:"Pimentón, champiñones, cebolla, aceitunas y queso mozzarella." }
+  ]},
+  { id:"bebida", titulo:"Tu bebida", nota:"Sin alcohol", items:[
+    { n:"Jugo natural", o:[["Mora","Guayaba agria","Mango","Maracuyá","Lulo"],["En agua","En leche"]] },
+    { n:"Limonada cerezada" },
+    { n:"Limonada de coco" },
+    { n:"Limonada de mango biche" },
+    { n:"Limonada natural" },
+    { n:"Zumo de naranja" },
+    { n:"Soda michelada" },
+    { g:"Algo calientito", n:"Chocolate con queso" },
+    { n:"Agua de panela con queso" },
+    { n:"Té chai" }
+  ]},
+  { id:"coctel", titulo:"Tu cóctel de bienvenida", nota:"Para brindar", items:[
+    { n:"Tinto de verano", d:"Vino tinto, zumo de limón y tónica." },
+    { n:"Gin de la casa", d:"Ginebra y zumo de limón." },
+    { n:"Tropical Jack", d:"Whisky Jack Daniel's, zumo de naranja y tónica." },
+    { n:"Dulce tequila", d:"Tequila, miel, zumo de naranja y tónica." },
+    { n:"Destornillador", d:"Vodka y jugo de naranja." },
+    { n:"Cuba libre", d:"Ron, Coca-Cola y zumo de limón." },
+    { n:"Piña colada", d:"Crema de coco, jugo de piña y ron." },
+    { n:"Vino caliente", d:"Vino tinto especiado con cítricos y escarcha dulce." }
+  ]},
+  { id:"postre", titulo:"Postre", nota:"Para compartir", items:[
+    { n:"Brownie con helado" },
+    { n:"Copa de helado" },
+    { n:"Pastelitos acanelados", d:"Tres bolitas fritas de harina de trigo y banano, bañadas en canela y azúcar. Con helado." },
+    { n:"Rollo de canela con helado" }
+  ]}
+];
+</script>
+
+<style>
+:root{
+  --bg:#f6f2eb; --bg2:#efe9df; --ink:#2a2521; --muted:#8b8279; --line:#d9d0c3;
+  --acc:#3d4f6b; --acc-soft:#9aa6b8; --sel:rgba(61,79,107,.06);
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"Inter", system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(120% 60% at 50% 0%, #fbf8f3 0%, var(--bg) 55%, var(--bg2) 100%) fixed;
+  background-color:var(--bg);
+  color:var(--ink); font-family:var(--sans); font-weight:300; -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.05; z-index:50;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.frame{position:fixed; inset:12px; border:1px solid var(--line); pointer-events:none; z-index:40}
+button{-webkit-tap-highlight-color:transparent; font:inherit; color:inherit}
+
+main{max-width:560px; margin:0 auto; padding:64px 30px 140px}
+header{text-align:center; padding:20px 0 10px; animation:in 1.4s ease both}
+@keyframes in{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.mono{font-family:var(--serif); font-weight:400; font-size:58px; line-height:1}
+.mono .e{color:var(--acc); margin-left:-.27em}
+.uline{width:44px; height:1px; background:var(--acc); margin:16px auto 22px}
+.eyebrow{font-size:11px; letter-spacing:.38em; text-transform:uppercase; color:var(--muted); font-weight:400}
+h1{font-family:var(--serif); font-weight:300; font-size:clamp(44px,12vw,68px); line-height:1.02; margin-top:14px}
+h1 em, h2 em{font-style:italic; color:var(--acc)}
+.lead{font-family:var(--serif); font-style:italic; font-size:22px; line-height:1.4; margin:18px auto 0; max-width:420px}
+
+section{margin-top:56px}
+.sh{text-align:center; margin-bottom:18px}
+.sh .num{font-size:11px; letter-spacing:.38em; color:var(--muted); font-weight:400}
+.sh h2{font-family:var(--serif); font-weight:300; font-size:36px; line-height:1.1; margin-top:6px}
+.sh .note{font-family:var(--serif); font-style:italic; color:var(--muted); font-size:18px; margin-top:2px}
+.sh.need h2{animation:nudge .6s}
+@keyframes nudge{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.grp{font-size:10px; letter-spacing:.32em; text-transform:uppercase; color:var(--muted); font-weight:400; text-align:center; margin:26px 0 8px}
+
+.item{display:block; width:100%; text-align:left; background:transparent; border:0; border-top:1px solid var(--line); padding:16px 40px 16px 4px; position:relative; cursor:pointer; transition:background .4s}
+.list .item:last-child{border-bottom:1px solid var(--line)}
+.item .n{font-family:var(--serif); font-size:23px; font-weight:400; line-height:1.2; display:block}
+.item .d{display:block; font-size:13.5px; line-height:1.5; color:var(--muted); margin-top:4px}
+.item .chef{display:inline-block; font-size:9.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--acc); margin-bottom:4px; font-weight:400}
+.item::after{content:""; position:absolute; right:8px; top:22px; width:16px; height:16px; border:1px solid var(--line); border-radius:50%; transition:all .35s}
+.item.on{background:var(--sel)}
+.item.on::after{border-color:var(--acc); background:var(--acc); box-shadow:inset 0 0 0 3px #f6f2eb}
+.item.on .n{color:var(--acc)}
+.opts{display:none; padding:4px 4px 16px; background:var(--sel)}
+.item.on + .opts{display:block}
+.opts .row{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.chip{border:1px solid var(--line); background:transparent; padding:8px 14px; font-size:13px; cursor:pointer; transition:all .3s; border-radius:999px}
+.chip.on{background:var(--acc); border-color:var(--acc); color:#f6f2eb}
+.opts .lbl{font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); font-weight:400}
+
+textarea{
+  display:block; width:100%; height:calc(34px * 4 + 8px); resize:none; border:0; outline:none; margin-top:10px;
+  font-family:var(--serif); font-style:italic; font-size:21px; line-height:34px; color:var(--ink);
+  background-color:transparent; background-attachment:local;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 33px, var(--line) 33px, var(--line) 34px);
+  background-position:0 4px;
+}
+
+.bar{position:fixed; left:0; right:0; bottom:0; z-index:45; padding:14px 26px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(to bottom, rgba(246,242,235,0), rgba(246,242,235,.96) 30%); display:flex; flex-direction:column; align-items:center; gap:10px}
+.prog{display:flex; gap:7px}
+.prog i{width:6px; height:6px; border-radius:50%; background:var(--line); transition:background .4s}
+.prog i.on{background:var(--acc)}
+.btn{appearance:none; border:1px solid var(--ink); background:var(--ink); color:var(--bg); cursor:pointer; border-radius:0;
+  font-family:var(--sans); font-size:12px; letter-spacing:.24em; text-transform:uppercase; font-weight:400;
+  padding:17px 20px; width:min(320px,80vw); transition:all .4s}
+.btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.btn:disabled{opacity:.5}
+.hintbar{font-family:var(--serif); font-style:italic; font-size:16px; color:var(--muted); min-height:20px}
+
+/* Pantalla final */
+#done{position:fixed; inset:0; z-index:60; background:var(--bg); display:flex; flex-direction:column; align-items:center; overflow-y:auto; padding:56px 30px; text-align:center;
+  opacity:0; visibility:hidden; transition:opacity 1s ease, visibility 0s linear 1s}
+#done::before,#done::after{content:""; flex:1 0 0}
+#done > *{flex-shrink:0}
+#done.on{opacity:1; visibility:visible; transition:opacity 1s ease}
+.pet{font-family:var(--serif); font-style:italic; font-weight:300; font-size:30px; margin-top:6px}
+.sum{margin:28px auto 0; width:min(420px,100%); border:1px solid var(--line); padding:8px 20px; text-align:left}
+.sum div{display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--line)}
+.sum div:last-child{border-bottom:0}
+.sum b{font-weight:400; font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); padding-top:5px; white-space:nowrap}
+.sum span{font-family:var(--serif); font-size:19px; text-align:right; line-height:1.3}
+.sign{font-family:var(--serif); font-style:italic; font-size:22px; color:var(--acc); margin-top:26px}
+.status{font-size:13px; color:#a46a5a; margin-top:14px; font-family:var(--serif); font-style:italic}
+.again{margin-top:26px}
+</style>
+</head>
+<body>
+<div class="frame"></div>
+
+<main>
+  <header>
+    <div class="mono">H<span class="e">E</span></div>
+    <div class="uline"></div>
+    <p class="eyebrow">Para mi amor</p>
+    <h1>Elige tu <em>cena</em></h1>
+    <p class="lead">Hermosa mía, hoy lo que se te antoje. Escoge con calma y yo me encargo del resto.</p>
+  </header>
+
+  <div id="secs"></div>
+
+  <section id="sec-nota">
+    <div class="sh"><p class="num">VI</p><h2>¿Algo que deba <em>saber</em>?</h2></div>
+    <textarea id="note" aria-label="Nota"></textarea>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="prog" id="prog"></div>
+  <div class="hintbar" id="hintbar"></div>
+  <button class="btn" id="sendBtn">Listo, esto quiero</button>
+</div>
+
+<div id="done">
+  <div class="mono">H<span class="e">E</span></div>
+  <div class="uline"></div>
+  <p class="eyebrow">Anotado</p>
+  <h1>Todo <em>listo</em></h1>
+  <p class="pet">princesa hermosa</p>
+  <div class="sum" id="sum"></div>
+  <p class="sign">— <span id="firma"></span></p>
+  <div id="status"></div>
+  <button class="btn ghost again" id="againBtn">Cambiar algo</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
+const ROMAN = ["I","II","III","IV","V"];
+const state = {};   // id -> { i: índice, o: [opciones elegidas] }
+
+$("firma").textContent = FIRMA;
+$("secs").innerHTML = CARTA.map((s, si) => `
+  <section id="sec-${s.id}">
+    <div class="sh"><p class="num">${ROMAN[si]}</p><h2>${esc(s.titulo)}</h2><p class="note">${esc(s.nota)}</p></div>
+    <div class="list">${s.items.map((it, ii) => `
+      ${it.g ? `</div><p class="grp">${esc(it.g)}</p><div class="list">` : ""}
+      <button class="item" data-s="${s.id}" data-i="${ii}">
+        ${it.chef ? `<span class="chef">Recomendación del chef</span>` : ""}
+        <span class="n">${esc(it.n)}</span>${it.d ? `<span class="d">${esc(it.d)}</span>` : ""}
+      </button>
+      ${it.o ? `<div class="opts">${it.o.map((row, ri) => `<div class="row">${row.map(v => `<button class="chip" data-s="${s.id}" data-i="${ii}" data-r="${ri}">${esc(v)}</button>`).join("")}</div>`).join("")}</div>` : ""}
+    `).join("")}</div>
+  </section>`).join("");
+$("prog").innerHTML = CARTA.map(() => "<i></i>").join("");
+
+const sec = id => CARTA.find(s => s.id === id);
+const complete = id => { const st = state[id]; if (!st) return false; const it = sec(id).items[st.i]; return !it.o || it.o.every((_, r) => st.o[r]); };
+const label = id => { const st = state[id]; const it = sec(id).items[st.i]; return it.n + (st.o.filter(Boolean).length ? " (" + st.o.filter(Boolean).join(", ").toLowerCase() + ")" : ""); };
+
+function render(){
+  document.querySelectorAll(".item").forEach(b => b.classList.toggle("on", state[b.dataset.s]?.i === +b.dataset.i));
+  document.querySelectorAll(".chip").forEach(c => { const st = state[c.dataset.s]; c.classList.toggle("on", !!st && st.i === +c.dataset.i && st.o[+c.dataset.r] === c.textContent); });
+  const dots = [...$("prog").children];
+  CARTA.forEach((s, i) => dots[i].classList.toggle("on", complete(s.id)));
+  const faltan = CARTA.filter(s => !complete(s.id)).length;
+  $("hintbar").textContent = faltan ? (faltan === 1 ? "Te falta 1 por elegir" : `Te faltan ${faltan} por elegir`) : "¡Perfecto! ♡";
+}
+
+document.addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (chip) { const st = state[chip.dataset.s]; st.o[+chip.dataset.r] = chip.textContent; render(); return; }
+  const item = e.target.closest(".item");
+  if (item) {
+    const s = item.dataset.s, i = +item.dataset.i;
+    if (state[s]?.i !== i) state[s] = { i, o: [] };
+    render();
+    const it = sec(s).items[i];
+    if (!it.o) { // avanzar suavemente a la siguiente sección
+      const idx = CARTA.findIndex(x => x.id === s);
+      const next = idx < CARTA.length - 1 ? $("sec-" + CARTA[idx+1].id) : $("sec-nota");
+      if (!state[CARTA[idx+1]?.id]) setTimeout(() => next.scrollIntoView({ behavior:"smooth", block:"start" }), 450);
+    }
+  }
+});
+
+/* Envío */
+$("sendBtn").onclick = async () => {
+  const missing = CARTA.find(s => !complete(s.id));
+  if (missing) {
+    const el = $("sec-" + missing.id);
+    el.scrollIntoView({ behavior:"smooth", block:"start" });
+    const sh = el.querySelector(".sh"); sh.classList.remove("need"); void sh.offsetWidth; sh.classList.add("need");
+    return;
+  }
+  if ($("sendBtn").disabled) return;
+  const note = $("note").value.trim();
+  const pedido = Object.fromEntries(CARTA.map(s => [s.titulo.replace(/^Tu /, "").replace(/^./, c => c.toUpperCase()), label(s.id)]));
+  $("sendBtn").disabled = true; $("sendBtn").textContent = "Enviando…";
+
+  let done = false;
+  const go = sent => {
+    if (done) return; done = true;
+    store.set("pedido", { state, note, pedido, sent, at: Date.now() });
+    $("sendBtn").disabled = false; $("sendBtn").textContent = "Listo, esto quiero";
+    showDone(pedido, note, sent);
+  };
+  const safety = setTimeout(() => go(true), 2500);
+  try {
+    const fd = new FormData();
+    fd.append("access_key", WEB3FORMS_KEY);
+    fd.append("subject", "🍽️ Su pedido para la cena");
+    fd.append("from_name", "Carta cita.redhb.com");
+    Object.entries(pedido).forEach(([k, v]) => fd.append(k, v));
+    fd.append("Nota", note || "(sin nota)");
+    fd.append("Fecha", new Date().toLocaleString("es"));
+    let req;
+    try {
+      req = fetch("https://api.web3forms.com/submit", { method:"POST", body: fd, headers:{ Accept:"application/json" } })
+        .then(r => r.json().then(j => j.success === true).catch(() => r.ok)).catch(() => null);
+    } catch(e) {
+      req = Promise.resolve(navigator.sendBeacon ? (navigator.sendBeacon("https://api.web3forms.com/submit", fd) || null) : null);
+    }
+    const first = await Promise.race([req, new Promise(r => setTimeout(() => r("pending"), 2000))]);
+    clearTimeout(safety);
+    go(first !== false);
+    if (first === "pending") req.then(ok => { if (ok === false) $("status").innerHTML = `<p class="status">No pude enviarlo automáticamente. Cuéntamelo en persona ♡</p>`; });
+  } catch(e) { clearTimeout(safety); go(true); }
+};
+
+function showDone(pedido, note, sent){
+  $("sum").innerHTML = Object.entries(pedido).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")
+    + (note ? `<div><b>Nota</b><span>${esc(note)}</span></div>` : "");
+  $("status").innerHTML = sent ? "" : `<p class="status">No pude enviarlo automáticamente. Cuéntamelo en persona ♡</p>`;
+  $("done").scrollTop = 0;
+  $("done").classList.add("on");
+}
+$("againBtn").onclick = () => { $("done").classList.remove("on"); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+/* Restaurar / reiniciar */
+if (new URLSearchParams(location.search).has("reiniciar")) store.del("pedido");
+const prev = store.get("pedido");
+if (prev && prev.state) {
+  Object.assign(state, prev.state); $("note").value = prev.note || "";
+  showDone(prev.pedido, prev.note, true);
+}
+render();
+</script>
+</body>
+</html>
