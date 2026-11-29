@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23f6f2eb'/><text x='50' y='68' text-anchor='middle' font-family='Georgia,serif' font-size='54' fill='%232a2521'>H<tspan dx='-14' fill='%233d4f6b'>E</tspan></text></svg>">
+<link rel="icon" href="/he.svg" type="image/svg+xml">
 
 <script>
 /* ============================================================
@@ -246,7 +246,7 @@ textarea:focus{background-image:repeating-linear-gradient(to bottom, transparent
 <!-- 1 · Acceso -->
 <section class="screen on" id="s-lock">
   <svg class="ring" id="ring1" viewBox="0 0 120 120" aria-hidden="true">
-    <text class="mono" x="60" y="74" text-anchor="middle"><tspan class="i1">H</tspan><tspan class="i2" dx="-14">E</tspan></text>
+    <image class="mono" href="/he.svg" x="25" y="8" width="70" height="71"/>
     <line class="ghost" x1="40" y1="92" x2="80" y2="92"/>
     <line class="band" x1="40" y1="92" x2="80" y2="92"/>
   </svg>
@@ -308,7 +308,7 @@ textarea:focus{background-image:repeating-linear-gradient(to bottom, transparent
 <!-- 5 · Final -->
 <section class="screen" id="s-end">
   <svg class="ring spin" id="ring2" viewBox="0 0 120 120" aria-hidden="true">
-    <text class="mono" x="60" y="74" text-anchor="middle"><tspan class="i1">H</tspan><tspan class="i2" dx="-14">E</tspan></text>
+    <image class="mono" href="/he.svg" x="25" y="8" width="70" height="71"/>
     <line class="ghost" x1="40" y1="92" x2="80" y2="92"/>
     <line class="band" x1="40" y1="92" x2="80" y2="92"/>
   </svg>
@@ -353,8 +353,6 @@ if (isGen) {
 /* ---------- 1 · Acceso ---------- */
 const AP = CONFIG.apodos && CONFIG.apodos.length ? CONFIG.apodos : [CONFIG.ella];
 const ap = i => AP[i % AP.length];
-document.querySelectorAll(".mono .i1").forEach(t=>t.textContent = CONFIG.iniciales[0]);
-document.querySelectorAll(".mono .i2").forEach(t=>t.textContent = CONFIG.iniciales[1]);
 $("hint").textContent = CONFIG.pista;
 if (CONFIG.placeholder) $("pw").placeholder = CONFIG.placeholder;
 let fails = 0;
